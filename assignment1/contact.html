@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — City Library</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <h1 class="logo"><a href="index.html">City Library</a></h1>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page">
+      <h2>Contact & Visit</h2>
+      <p>We're happy to help. Visit the library during opening hours or use the contact form below.</p>
+
+      <h3>Address</h3>
+      <p>123 Library Lane, Townsville</p>
+
+      <h3>Hours</h3>
+      <p class="muted">Mon–Fri: 9:00 AM – 7:00 PM · Sat: 10:00 AM – 4:00 PM · Sun: Closed</p>
+
+      <h3>Phone</h3>
+      <p><a href="tel:+1234567890">(123) 456-7890</a></p>
+
+      <form class="contact-form" action="#" method="post" onsubmit="alert('This is a static demo — form not submitted.'); return false;">
+        <label>
+          Your name
+          <input type="text" name="name" placeholder="Your name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" placeholder="you@example.com" required />
+        </label>
+        <label>
+          Message (questions about membership, events, or catalog)
+          <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+        </label>
+        <div>
+          <button class="btn" type="submit">Send</button>
+          <a class="muted" href="mailto:info@citylibrary.example">Or email us directly</a>
+        </div>
+      </form>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> SimpleSite</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+/* Basic, minimal stylesheet for simple static pages */
+:root{
+  --bg:#f7f7fb;
+  --card:#ffffff;
+  --accent:#0366d6;
+  --muted:#666c75;
+  --maxw:1000px;
+  --radius:8px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:var(--maxw);margin:0 auto;padding:1rem}
+.site-header{background:linear-gradient(90deg, #fff, #f9fbff);border-bottom:1px solid #e6e9ee}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 0}
+.logo a{color:var(--accent);text-decoration:none;font-weight:700}
+.main-nav a{margin-left:1rem;color:#333;text-decoration:none}
+.main-nav a:hover{color:var(--accent)}
+.hero{background:var(--card);padding:2rem;border-radius:var(--radius);box-shadow:0 6px 18px rgba(25, 35, 45, 0.04);margin:1rem 0}
+.hero h2{margin-top:0}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:0.6rem 1rem;border-radius:6px;text-decoration:none}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1rem 0}
+.features article{background:var(--card);padding:1rem;border-radius:8px}
+.preview-events .event-preview{display:flex;gap:1rem;flex-wrap:wrap}
+.ev{background:var(--card);padding:0.75rem;border-radius:6px;min-width:220px}
+.muted{color:var(--muted);font-size:0.95rem}
+.page{background:var(--card);padding:1rem;border-radius:8px;margin:1rem 0}
+.events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
+.card{background:var(--card);padding:1rem;border-radius:8px;box-shadow:0 6px 16px rgba(22,28,35,0.04)}
+.contact-form{display:grid;gap:0.75rem;max-width:600px}
+.contact-form label{display:block;font-size:0.95rem}
+.contact-form input, .contact-form textarea{width:100%;padding:0.6rem;border:1px solid #dbe1ea;border-radius:6px}
+.site-footer{padding:1rem 0;margin-top:2rem;color:var(--muted);font-size:0.95rem}
+@media (max-width:600px){
+  .nav-wrap{flex-direction:column;align-items:flex-start}
+  .main-nav{margin-top:0.5rem}
+}
+/* Small utility */
+a.muted{color:var(--muted);font-size:0.95rem;text-decoration:none;margin-left:1rem}
+
+/* Bootstrap overrides and additional responsive tweaks for the hero and cards */
+.hero{background:var(--card);padding:1.25rem;border-radius:var(--radius);box-shadow:0 6px 18px rgba(25, 35, 45, 0.03);margin:1rem 0}
+.hero h2{margin-top:0}
+.card-img-top{object-fit:cover;height:260px}
+
+/* Make the search input full-width on small screens and slightly larger on medium */
+.hero .search .form-control{min-width:0}
+
+@media (max-width:768px){
+  .hero{padding:1rem}
+  .card-img-top{height:200px}
+  .features article{padding:0.75rem}
+}
+
+@media (max-width:480px){
+  .card-img-top{height:160px}
+  .hero h2{font-size:1.25rem}
+  .main-nav a{margin-left:0.5rem}
+}
+
+/* Registration form styles */
+.registration .form-error{color:#b00020;font-size:0.9rem;margin-top:0.35rem}
+.registration .success-msg{color:#0b6623;font-weight:600}
+
+/* Make registration card stand out */
+.registration.card{background:var(--card);border-radius:12px;border:1px solid rgba(3,102,214,0.06);box-shadow:0 10px 30px rgba(3,102,214,0.06);}
+
+/* Registration header and icon */
+.reg-header{border-bottom:1px dashed rgba(3,102,214,0.06);padding-bottom:0.6rem}
+.reg-icon{flex:0 0 40px;height:40px}
+
+/* Form subtitle */
+.form-subtitle{color:#555;font-size:0.95rem;margin-bottom:1.25rem}
+.required{color:#c41c3b;font-weight:700}
+
+/* Input focus + smooth transitions */
+.registration .form-control, .registration .form-select{transition:box-shadow 0.18s ease, border-color 0.18s ease}
+.registration .form-control:focus, .registration .form-select:focus{outline:0;border-color:var(--accent);box-shadow:0 4px 18px rgba(3,102,214,0.08)}
+
+/* Form label styling */
+.registration .form-label{font-weight:600;color:#222;margin-bottom:0.45rem}
+.registration .form-text{color:#666;display:block;margin-top:0.25rem;font-size:0.85rem}
+
+/* Form check styling */
+.registration .form-check-input{border:1.5px solid #ddd;width:1.25rem;height:1.25rem;cursor:pointer}
+.registration .form-check-input:checked{background-color:var(--accent);border-color:var(--accent)}
+.registration .form-check-label{margin-left:0.35rem;font-size:0.95rem}
+
+/* Button group styling */
+.form-actions{display:flex;gap:0.75rem;margin-bottom:0.75rem}
+.registration .btn-lg{padding:0.65rem 1.25rem;font-weight:600;border-radius:8px;flex:1}
+.registration .btn-primary{background:linear-gradient(180deg,var(--accent),#024e9c);border:0;color:#fff}
+.registration .btn-primary:hover{filter:brightness(0.98);transform:translateY(-1px);box-shadow:0 6px 20px rgba(3,102,214,0.18)}
+.registration .btn-outline-secondary{border:1.5px solid #ddd;color:#666}
+.registration .btn-outline-secondary:hover{background:#f9f9fb;border-color:#999}
+
+/* Success alert styling */
+.registration .alert-success{background:#eaf6ea;border:1px solid #a8d5ba;border-radius:8px;color:#0b6623}
+
+@media (max-width:576px){
+  .registration{padding:1rem}
+  .reg-icon{width:34px;height:34px}
+  .form-actions{flex-direction:column;gap:0.5rem}
+  .registration .btn-lg{flex:1}
+}

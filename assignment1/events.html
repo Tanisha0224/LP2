@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Events — City Library</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <h1 class="logo"><a href="index.html">City Library</a></h1>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page">
+      <h2>Library Events & Programs</h2>
+      <p class="muted">Join free programs for children, teens, and adults. Most events are free but may require registration.</p>
+
+      <div class="events-grid">
+        <article class="card">
+          <h3>Children's Story Time</h3>
+          <p class="muted">Nov 18 · 10:30 AM · Kids Room</p>
+          <p>Stories and activities for ages 3–7. No registration required.</p>
+        </article>
+
+        <article class="card">
+          <h3>Community Book Club</h3>
+          <p class="muted">Nov 25 · 6:00 PM · Conference Hall</p>
+          <p>Monthly discussion — this month: a contemporary fiction pick.</p>
+        </article>
+
+        <article class="card">
+          <h3>Digital Skills Workshop</h3>
+          <p class="muted">Dec 3 · 2:00 PM · Computer Lab</p>
+          <p>Basic internet and email skills. Bring your questions.</p>
+        </article>
+      </div>
+
+      <!-- Registration form for events -->
+      <div class="registration mt-4 p-4 card mx-auto" style="max-width:780px;">
+        <div class="reg-header d-flex align-items-center mb-3">
+          <!-- simple calendar/book icon -->
+          <svg class="reg-icon me-2" width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" stroke="#0366d6" stroke-width="1.2" fill="#eaf3ff"/>
+            <path d="M7 2v4" stroke="#0366d6" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M17 2v4" stroke="#0366d6" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M7 11h10" stroke="#0366d6" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+          <h3 class="mb-0">Register for an event</h3>
+        </div>
+        <p class="form-subtitle">Reserve your spot for any of our upcoming library events. Fields marked with <span class="required">*</span> are required.</p>
+
+        <form id="regForm" novalidate>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="fullName" class="form-label">Full name <span class="required">*</span></label>
+              <input type="text" id="fullName" name="fullName" class="form-control" placeholder="John Doe" required>
+              <small class="form-text">Your first and last name</small>
+              <div class="form-error" id="errName" aria-live="polite"></div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="eventSelect" class="form-label">Event <span class="required">*</span></label>
+              <select id="eventSelect" name="event" class="form-select" required>
+                <option value="">-- Select an event --</option>
+                <option value="Children's Story Time">Children's Story Time · Nov 18</option>
+                <option value="Community Book Club">Community Book Club · Nov 25</option>
+                <option value="Digital Skills Workshop">Digital Skills Workshop · Dec 3</option>
+              </select>
+              <div class="form-error" id="errEvent" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="email" class="form-label">Email <span class="required">*</span></label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" required>
+              <small class="form-text">We'll send you a confirmation</small>
+              <div class="form-error" id="errEmail" aria-live="polite"></div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="mobile" class="form-label">Mobile number <span class="required">*</span></label>
+              <input type="tel" id="mobile" name="mobile" class="form-control" placeholder="(123) 456-7890" required>
+              <small class="form-text">For event updates and reminders</small>
+              <div class="form-error" id="errMobile" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="comments" class="form-label">Comments (optional)</label>
+            <textarea id="comments" name="comments" class="form-control" rows="3" placeholder="Any questions or special requests?" style="resize:vertical;"></textarea>
+            <small class="form-text">Let us know if you have any dietary or accessibility needs</small>
+          </div>
+
+          <div class="form-check mb-4">
+            <input type="checkbox" id="agree" name="agree" class="form-check-input" required>
+            <label class="form-check-label" for="agree">
+              I agree to receive updates about library events <span class="required">*</span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">Register Now</button>
+            <button type="reset" class="btn btn-outline-secondary btn-lg">Clear</button>
+          </div>
+
+          <div id="regSuccess" class="alert alert-success mt-3" role="status" aria-live="polite" style="display:none;">
+            <strong>Success!</strong> Your registration has been submitted. You'll receive a confirmation email shortly.
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> SimpleSite</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <script>
+    // Client-side validation for registration form
+    (function(){
+      const form = document.getElementById('regForm');
+      const nameEl = document.getElementById('fullName');
+      const emailEl = document.getElementById('email');
+      const mobileEl = document.getElementById('mobile');
+      const eventEl = document.getElementById('eventSelect');
+      const agreeEl = document.getElementById('agree');
+      const errName = document.getElementById('errName');
+      const errEmail = document.getElementById('errEmail');
+      const errMobile = document.getElementById('errMobile');
+      const errEvent = document.getElementById('errEvent');
+      const success = document.getElementById('regSuccess');
+
+      function validateName(){
+        const v = nameEl.value.trim();
+        if(!v){ errName.textContent = 'Full name is required.'; return false; }
+        if(v.length < 2){ errName.textContent = 'Please enter at least 2 characters.'; return false; }
+        errName.textContent = '';
+        return true;
+      }
+
+      function validateEmail(){
+        const v = emailEl.value.trim();
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(!v){ errEmail.textContent = 'Email is required.'; return false; }
+        if(!re.test(v)){ errEmail.textContent = 'Enter a valid email address.'; return false; }
+        errEmail.textContent = '';
+        return true;
+      }
+
+      function validateMobile(){
+        const v = mobileEl.value.replace(/\s|[-()]/g,'');
+        const re = /^\d{7,15}$/;
+        if(!v){ errMobile.textContent = 'Mobile number is required.'; return false; }
+        if(!re.test(v)){ errMobile.textContent = 'Enter a valid mobile number (7-15 digits).'; return false; }
+        errMobile.textContent = '';
+        return true;
+      }
+
+      function validateEvent(){
+        const v = eventEl.value.trim();
+        if(!v){ errEvent.textContent = 'Please select an event.'; return false; }
+        errEvent.textContent = '';
+        return true;
+      }
+
+      nameEl.addEventListener('input', validateName);
+      emailEl.addEventListener('input', validateEmail);
+      mobileEl.addEventListener('input', validateMobile);
+      eventEl.addEventListener('change', validateEvent);
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        success.style.display = 'none';
+        
+        const ok = validateName() & validateEmail() & validateMobile() & validateEvent();
+        
+        if(!agreeEl.checked){
+          alert('Please agree to receive updates.');
+          return;
+        }
+        
+        if(ok){
+          success.style.display = 'block';
+          window.scrollTo({top: success.offsetTop - 100, behavior: 'smooth'});
+          form.reset();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

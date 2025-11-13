@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Participants</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Event Participants</h1>
+    <label for="event-select">Select an Event:</label>
+    <select id="event-select">
+      <option value="">-- Choose an Event --</option>
+    </select>
+    <div id="participants-table-container" style="display: none;">
+      <h2>Participants for Selected Event</h2>
+      <table id="participants-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+          </tr>
+        </thead>
+        <tbody id="participants-table-body">
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>

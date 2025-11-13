@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Admin Dashboard</h2>
+    <h3>Event Registrations</h3>
+
+    <table border="1" width="100%" cellspacing="0" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Event</th>
+                <th>Message</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody id="dataBody">
+            <!-- Filled dynamically -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+// Fetch participants data
+fetch("/admin/participants")
+.then(res => res.json())
+.then(data => {
+    let body = document.getElementById("dataBody");
+
+    data.forEach(row => {
+        body.innerHTML += `
+            <tr>
+                <td>${row.fullname}</td>
+                <td>${row.email}</td>
+                <td>${row.phone}</td>
+                <td>${row.event}</td>
+                <td>${row.message}</td>
+
+                <td>
+                    <a href="/admin/edit/${row._id}">Edit</a>
+                </td>
+
+                <td>
+                    <a href="/admin/delete/${row._id}" onclick="return confirm('Delete this record?')">Delete</a>
+                </td>
+            </tr>
+        `;
+    });
+});
+</script>
+
+</body>
+</html>

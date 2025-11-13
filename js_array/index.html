@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Search System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Event Finder</h1>
+
+        <!-- Search Input -->
+        <input type="text" id="searchInput" placeholder="Search events..." onkeyup="searchEvent()">
+
+        <!-- Category Filter -->
+        <select id="categoryFilter" onchange="searchEvent()">
+            <option value="all">All Categories</option>
+            <option value="Tech">Tech</option>
+            <option value="Music">Music</option>
+            <option value="Art">Art</option>
+            <option value="Sports">Sports</option>
+            <option value="Food">Food</option>
+        </select>
+
+        <!-- Event List -->
+        <ul id="eventList"></ul>
+
+        <!-- No Result Message -->
+        <p id="noResult" class="hidden">No matching events found.</p>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
